@@ -27,7 +27,7 @@ export default defineConfig(({mode}) => {
     build: {
       outDir,
       emptyOutDir: true,
-      rollupOptions: {
+      rolldownOptions: {
         input: '/index.html'
       },
       target: browserslistToEsbuild(), // from .browserslistrc
@@ -39,8 +39,10 @@ export default defineConfig(({mode}) => {
       reportCompressedSize: true
     },
 
-    css: {
-      devSourcemap: isDev
+    dev: {
+      sourcemap: {
+        css: isDev
+      }
     },
 
     server: {
